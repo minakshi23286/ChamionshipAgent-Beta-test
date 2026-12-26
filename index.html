@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPECTRA closed beta: drawing to quotation in minutes</title>
+<meta name="description" content="Join the SPECTRA closed beta. Turn a door schedule PDF into a priced quotation in 7 steps. Free for 60 days.">
+<style>
+:root{
+  --bg:#05060a; --ink:#f4f4f6; --muted:#9aa0ad; --dim:#5d6270;
+  --red:#ff2d3a; --red2:#c8101c; --cyan:#5fd4ff; --line:rgba(255,255,255,.08);
+  --glass:rgba(255,255,255,.04); --r:18px; --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Inter,Helvetica,Arial,sans-serif;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+::selection{background:var(--red);color:#fff}
+.sr{position:absolute;left:-9999px}
+
+.grain{position:fixed;inset:-50%;pointer-events:none;z-index:50;opacity:.06;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation:grain 1.2s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+.vignette{position:fixed;inset:0;pointer-events:none;z-index:49;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.65) 100%)}
+#dust{position:fixed;inset:0;z-index:0;pointer-events:none}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:18px clamp(18px,4vw,48px);
+  background:linear-gradient(to bottom,rgba(5,6,10,.85),rgba(5,6,10,0));backdrop-filter:blur(6px)}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo i{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:20px;color:#fff;
+  background:linear-gradient(135deg,var(--red),var(--red2));box-shadow:0 0 24px rgba(255,45,58,.55),inset 0 1px 0 rgba(255,255,255,.35)}
+.logo b{letter-spacing:.28em;font-size:15px}
+.navcta{font-size:14px;font-weight:600;text-decoration:none;padding:10px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:var(--glass);transition:.3s var(--ease)}
+.navr{display:flex;align-items:center;gap:8px}
+.navfb{font-size:14px;font-weight:700;text-decoration:none;padding:9px 14px;border-radius:999px;color:#fff;background:rgba(229,57,53,.16);border:1px solid rgba(229,57,53,.5);transition:.3s}
+.navfb:hover{background:rgba(229,57,53,.32)}
+.fbbar{position:fixed;top:78px;left:50%;transform:translateX(-50%);z-index:49;font-size:13.5px;color:var(--muted);background:rgba(12,13,18,.78);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.08);border-radius:999px;padding:8px 16px;white-space:nowrap}
+.fbbar a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1px solid var(--red)}
+@media (max-width:560px){.navin{display:none}.fbbar{top:72px;font-size:12.5px}.fbbar span{display:none}}
+.navin{font-size:14px;font-weight:600;text-decoration:none;padding:10px 14px;color:var(--muted);transition:.3s}
+.navin:hover{color:#fff}
+.signin{margin:14px 6px 0;font-size:14.5px;color:var(--muted)}
+.signin a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1px solid var(--red);padding-bottom:1px}
+.signin a:hover{color:#ffb3b8}
+.navcta:hover{border-color:var(--red);box-shadow:0 0 20px rgba(255,45,58,.35)}
+
+.hero{position:relative;min-height:100vh;display:grid;grid-template-columns:1.02fr 1fr;align-items:center;gap:20px;padding:110px clamp(18px,5vw,72px) 60px;z-index:1;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:radial-gradient(900px 600px at var(--mx,70%) var(--my,40%),rgba(255,45,58,.16),transparent 60%),
+             radial-gradient(700px 500px at 15% 85%,rgba(95,212,255,.08),transparent 60%)}
+.beams{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.beams span{position:absolute;top:-40%;width:2px;height:180%;background:linear-gradient(to bottom,transparent,rgba(255,45,58,.5),transparent);filter:blur(1px);opacity:.35;transform:rotate(18deg);animation:beam 9s linear infinite}
+.beams span:nth-child(1){left:62%;animation-delay:-2s}
+.beams span:nth-child(2){left:78%;animation-delay:-5s;opacity:.2}
+.beams span:nth-child(3){left:90%;animation-delay:-7s;background:linear-gradient(to bottom,transparent,rgba(95,212,255,.45),transparent)}
+@keyframes beam{0%{transform:translateX(-30vw) rotate(18deg)}100%{transform:translateX(30vw) rotate(18deg)}}
+
+.pill{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.04em;padding:8px 14px 8px 10px;border-radius:999px;
+  border:1px solid rgba(255,45,58,.35);background:rgba(255,45,58,.08);color:#ffd5d8}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:var(--red);animation:ping 1.8s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(255,45,58,.7)}80%{box-shadow:0 0 0 12px rgba(255,45,58,0)}100%{box-shadow:0 0 0 0 rgba(255,45,58,0)}}
+h1{font-size:clamp(42px,6.4vw,92px);line-height:.98;letter-spacing:-.035em;margin:22px 0 20px;font-weight:800}
+h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em}
+h1 .w>span{display:inline-block;transform:translateY(110%) rotate(6deg);animation:rise 1.1s var(--ease) forwards}
+@keyframes rise{to{transform:none}}
+h1 .grad{background:linear-gradient(100deg,#fff 0%,#ffb3b8 35%,var(--red) 60%,#ff8a5c 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:rise 1.1s var(--ease) forwards,shine 6s linear infinite 1.2s}
+@keyframes shine{to{background-position:-200% 0}}
+.sub{font-size:clamp(17px,1.5vw,20px);color:var(--muted);max-width:560px;margin:0 0 30px;opacity:0;animation:fade 1s var(--ease) .7s forwards}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+.wl{max-width:560px;opacity:0;animation:fade 1s var(--ease) .95s forwards}
+.wl form{display:flex;gap:8px;padding:7px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);
+  box-shadow:0 20px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.06);transition:.35s var(--ease)}
+.wl form:focus-within{border-color:rgba(255,45,58,.6);box-shadow:0 0 0 4px rgba(255,45,58,.12),0 20px 60px rgba(0,0,0,.45)}
+.wl input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--ink);font-size:16px;padding:12px 18px}
+.wl input::placeholder{color:var(--dim)}
+.btn{position:relative;overflow:hidden;border:0;cursor:pointer;font:inherit;font-weight:700;font-size:15px;color:#fff;border-radius:999px;padding:14px 24px;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;gap:10px;
+  background:linear-gradient(135deg,var(--red),var(--red2));box-shadow:0 10px 30px rgba(255,45,58,.35),inset 0 1px 0 rgba(255,255,255,.3);transition:transform .25s var(--ease),box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(255,45,58,.5),inset 0 1px 0 rgba(255,255,255,.3)}
+.btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);animation:sweep 3.6s ease-in-out infinite}
+@keyframes sweep{0%,60%{left:-60%}100%{left:130%}}
+.btn.ghost{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+.btn.ghost::after{display:none}
+.btn[disabled]{opacity:.6;cursor:wait}
+.perks{display:flex;flex-wrap:wrap;gap:8px 22px;margin:16px 4px 0;font-size:14px;color:var(--muted);list-style:none;padding:0}
+.perks li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--red);margin-right:9px;vertical-align:middle;box-shadow:0 0 10px var(--red)}
+.wl .msg{min-height:22px;margin:12px 6px 0;font-size:14px}
+.wl .msg.ok{color:#8ff0b5;font-size:16px}.wl .msg.err{color:#ff9aa1}
+.wl .fine{font-size:12.5px;color:var(--dim);margin:6px 6px 0}
+
+.scene{position:relative;height:min(78vh,640px);perspective:1500px;opacity:0;animation:fade 1.4s var(--ease) .4s forwards}
+.rig{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .6s var(--ease)}
+.plane{position:absolute;left:50%;top:52%;width:440px;height:330px;margin:-165px 0 0 -220px;transform-style:preserve-3d;
+  transform:rotateX(60deg) rotateZ(-34deg);border-radius:6px;
+  background:
+    linear-gradient(rgba(95,212,255,.14) 1px,transparent 1px) 0 0/22px 22px,
+    linear-gradient(90deg,rgba(95,212,255,.14) 1px,transparent 1px) 0 0/22px 22px,
+    linear-gradient(rgba(95,212,255,.28) 1px,transparent 1px) 0 0/110px 110px,
+    linear-gradient(90deg,rgba(95,212,255,.28) 1px,transparent 1px) 0 0/110px 110px,
+    linear-gradient(160deg,#0c2540,#071322 70%);
+  box-shadow:0 0 0 1px rgba(95,212,255,.35),0 0 80px rgba(95,212,255,.22),0 60px 120px rgba(0,0,0,.8);
+  animation:hover 7s ease-in-out infinite}
+@keyframes hover{0%,100%{transform:rotateX(60deg) rotateZ(-34deg) translateZ(0)}50%{transform:rotateX(60deg) rotateZ(-30deg) translateZ(14px)}}
+.wall{position:absolute;background:rgba(220,240,255,.85);box-shadow:0 0 8px rgba(95,212,255,.8)}
+.swing{position:absolute;width:44px;height:44px;border:1.5px dashed rgba(255,255,255,.55);border-left:0;border-bottom:0;border-radius:0 100% 0 0}
+.box{position:absolute;transform-style:preserve-3d;width:var(--w);height:var(--d);animation:pop 6s var(--ease) infinite;animation-delay:var(--t)}
+.box>i{position:absolute;display:block}
+.box .top{inset:0;transform:translateZ(var(--h));background:linear-gradient(135deg,#ff5560,#c8101c);box-shadow:0 0 18px rgba(255,45,58,.8)}
+.box .fr{left:0;bottom:0;width:100%;height:var(--h);transform-origin:bottom;transform:rotateX(-90deg);background:#8d0a14}
+.box .sd{top:0;right:0;width:var(--h);height:100%;transform-origin:right;transform:rotateY(90deg);background:#b30f1b}
+@keyframes pop{0%,8%{transform:translateZ(-60px);opacity:0}22%,80%{transform:translateZ(0);opacity:1}92%,100%{transform:translateZ(-60px);opacity:0}}
+.scan{position:absolute;left:-10px;right:-10px;top:0;height:120px;transform-origin:top;transform:rotateX(-90deg);
+  background:linear-gradient(to top,rgba(255,45,58,0),rgba(255,45,58,.45));border-top:2px solid #ff6b74;filter:drop-shadow(0 0 12px rgba(255,45,58,.9));animation:scan 6s cubic-bezier(.6,0,.4,1) infinite}
+@keyframes scan{0%{top:0;opacity:0}8%{opacity:1}70%{top:100%;opacity:1}78%,100%{top:100%;opacity:0}}
+.tag3d{position:absolute;font:600 11px/1 ui-monospace,Menlo,monospace;color:#fff;padding:5px 7px;border-radius:5px;
+  background:rgba(5,6,10,.75);border:1px solid rgba(255,45,58,.7);white-space:nowrap;animation:tag 6s var(--ease) infinite;animation-delay:var(--t)}
+.tag3d::before{content:"\2713  ";color:#8ff0b5}
+@keyframes tag{0%,8%{transform:translateZ(40px) rotateZ(34deg) rotateX(-60deg);opacity:0}22%,80%{transform:translateZ(70px) rotateZ(34deg) rotateX(-60deg);opacity:1}92%,100%{opacity:0}}
+
+.quote{position:absolute;right:2%;top:7%;width:262px;transform:translateZ(120px) rotateY(-14deg) rotateX(6deg);
+  padding:18px;border-radius:16px;background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.18);
+  backdrop-filter:blur(14px);box-shadow:0 40px 80px rgba(0,0,0,.6),0 0 50px rgba(255,45,58,.15);animation:float 6s ease-in-out infinite}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -12px}}
+.quote h4{margin:0 0 2px;font-size:11px;letter-spacing:.18em;color:var(--muted);font-weight:600}
+.quote .no{font:700 15px ui-monospace,Menlo,monospace;color:#fff;margin-bottom:12px}
+.ql{display:flex;justify-content:space-between;font-size:12.5px;color:#d9dbe2;padding:7px 0;border-top:1px solid rgba(255,255,255,.08);opacity:0;animation:ql 6s var(--ease) infinite}
+.ql span:last-child{font-family:ui-monospace,Menlo,monospace;color:#fff}
+.ql:nth-of-type(1){animation-delay:.6s}.ql:nth-of-type(2){animation-delay:.9s}.ql:nth-of-type(3){animation-delay:1.2s}.ql:nth-of-type(4){animation-delay:1.5s}
+@keyframes ql{0%,10%{opacity:0;transform:translateX(10px)}20%,85%{opacity:1;transform:none}95%,100%{opacity:0}}
+.qt{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;padding-top:12px;border-top:1px solid rgba(255,45,58,.5)}
+.qt b{font-size:12px;color:var(--muted);letter-spacing:.1em}
+.qt strong{font:800 22px ui-monospace,Menlo,monospace;color:#fff;text-shadow:0 0 18px rgba(255,45,58,.6)}
+.chip{position:absolute;left:4%;bottom:12%;transform:translateZ(90px) rotateY(12deg);display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;
+  background:rgba(10,12,18,.8);border:1px solid rgba(95,212,255,.35);font-size:13px;box-shadow:0 20px 50px rgba(0,0,0,.6),0 0 30px rgba(95,212,255,.15);animation:float 7s ease-in-out infinite -2s}
+.chip .ring{position:relative;width:34px;height:34px;border-radius:50%;background:conic-gradient(var(--cyan) var(--p,0%),rgba(255,255,255,.1) 0);display:grid;place-items:center;font:700 9px ui-monospace,Menlo,monospace}
+.chip .ring::before{content:"";position:absolute;inset:4px;border-radius:50%;background:#0a0c12}
+.chip .ring b{position:relative}
+.chip small{display:block;color:var(--muted);font-size:11px}
+.scroll{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:11px;letter-spacing:.3em;color:var(--dim);display:flex;flex-direction:column;align-items:center;gap:10px}
+.scroll::after{content:"";width:1px;height:42px;background:linear-gradient(var(--red),transparent);animation:drip 2s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+section{position:relative;z-index:1;padding:110px clamp(18px,5vw,72px)}
+.wrap{max-width:1160px;margin:0 auto}
+.eyebrow{font-size:12px;letter-spacing:.32em;color:var(--red);font-weight:700;text-transform:uppercase;margin-bottom:14px}
+h2{font-size:clamp(32px,4.2vw,58px);line-height:1.04;letter-spacing:-.03em;margin:0 0 18px;font-weight:800}
+.lead{color:var(--muted);font-size:18px;max-width:640px;margin:0}
+.reveal{opacity:0;transform:translateY(40px);filter:blur(6px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease),filter 1.1s var(--ease)}
+.reveal.in{opacity:1;transform:none;filter:none}
+
+.marquee{position:relative;z-index:1;border-block:1px solid var(--line);overflow:hidden;padding:20px 0;background:linear-gradient(90deg,var(--bg),rgba(255,45,58,.05),var(--bg))}
+.marquee div{display:flex;gap:56px;width:max-content;animation:mq 34s linear infinite;font-size:clamp(20px,2.4vw,30px);font-weight:700;letter-spacing:-.01em;color:#e9e9ee;white-space:nowrap}
+.marquee em{font-style:normal;color:var(--red)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+.note{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:start;padding:28px 30px;border-radius:var(--r);margin-top:40px;
+  background:linear-gradient(135deg,rgba(255,180,60,.09),rgba(255,45,58,.05));border:1px solid rgba(255,190,90,.25)}
+.note .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:rgba(255,190,90,.14);font-size:22px}
+.note b{color:#ffd28a}
+.note p{margin:0;color:#e3e1dc;font-size:17px}
+.bars{display:flex;gap:26px;flex-wrap:wrap;margin-top:18px}
+.bar{flex:1;min-width:170px}
+.bar small{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin-bottom:7px}
+.bar i{display:block;height:6px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden}
+.bar i::after{content:"";display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#ffb347,var(--red));transition:width 1.8s var(--ease) .3s}
+.in .bar i::after{width:var(--v)}
+
+.cinema{position:relative;margin-top:46px;border-radius:22px;padding:1px;background:linear-gradient(140deg,rgba(255,45,58,.7),rgba(255,255,255,.08) 40%,rgba(95,212,255,.5));
+  box-shadow:0 60px 140px rgba(0,0,0,.7),0 0 120px rgba(255,45,58,.18);transform:perspective(1600px) rotateX(18deg) scale(.92);transition:transform 1.4s var(--ease),opacity 1.1s,filter 1.1s}
+.cinema.in{transform:perspective(1600px) rotateX(0) scale(1)}
+.cinema .scr{position:relative;border-radius:21px;overflow:hidden;background:#000}
+.cinema video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.cinema .lb{position:absolute;left:0;right:0;height:13%;background:#000;z-index:2;transition:transform 1.2s var(--ease) .3s;pointer-events:none}
+.cinema .lb.t{top:0}.cinema .lb.b{bottom:0}
+.cinema.in .lb.t{transform:translateY(-100%)}.cinema.in .lb.b{transform:translateY(100%)}
+.play{position:absolute;inset:0;z-index:3;display:grid;place-items:center;background:radial-gradient(circle,rgba(0,0,0,.1),rgba(0,0,0,.5));border:0;cursor:pointer;transition:.5s var(--ease)}
+.play span{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--red),var(--red2));box-shadow:0 0 0 14px rgba(255,45,58,.18),0 0 60px rgba(255,45,58,.7);transition:.4s var(--ease)}
+.play:hover span{transform:scale(1.08)}
+.play svg{margin-left:6px}
+.play.gone{opacity:0;pointer-events:none}
+.catnote{margin-top:22px;padding:26px 28px;border-radius:22px;border:1px solid rgba(229,57,53,.35);background:linear-gradient(135deg,rgba(229,57,53,.10),rgba(255,255,255,.02))}
+.catnote h3{margin:0 0 10px;font-size:19px}
+.catnote p{margin:0 0 10px;color:var(--muted);line-height:1.6}
+.catnote .key{color:#fff;margin:0}
+.vfail{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;gap:16px;align-items:center;justify-content:center;text-align:center;padding:20px;background:rgba(5,6,10,.85);color:var(--muted)}
+.vmeta{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;margin-top:22px;color:var(--muted);font-size:15px}
+.vsave{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;color:var(--dim);opacity:.45;transition:.3s}
+.vsave:hover{opacity:1;color:#fff;background:rgba(255,255,255,.06)}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:50px;perspective:1200px}
+.card{position:relative;padding:28px 26px 26px;border-radius:var(--r);background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015));border:1px solid var(--line);
+  transform-style:preserve-3d;transition:transform .5s var(--ease),border-color .4s,box-shadow .4s,opacity 1.1s,filter 1.1s;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--x,50%) var(--y,0%),rgba(255,45,58,.16),transparent 45%);opacity:0;transition:.4s}
+.card:hover{border-color:rgba(255,45,58,.35);box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.card:hover::before{opacity:1}
+.card .n{font:800 54px/1 -apple-system,Helvetica,sans-serif;letter-spacing:-.04em;background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,.08));-webkit-background-clip:text;background-clip:text;color:transparent}
+.card h3{margin:16px 0 8px;font-size:20px;letter-spacing:-.01em}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.card .btn{margin-top:18px;padding:11px 18px;font-size:14px}
+.card.hot{border-color:rgba(255,45,58,.4);background:linear-gradient(160deg,rgba(255,45,58,.14),rgba(255,255,255,.015))}
+
+.flow{display:flex;align-items:center;margin-top:44px;overflow-x:auto;padding-bottom:6px}
+.flow span{flex:1;min-width:110px;text-align:center;font-size:13px;font-weight:600;color:var(--muted);position:relative;padding-top:30px}
+.flow span::before{content:"";position:absolute;top:6px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--bg);border:2px solid var(--red);box-shadow:0 0 14px rgba(255,45,58,.6);z-index:1}
+.flow span::after{content:"";position:absolute;top:12px;left:50%;width:100%;height:2px;background:linear-gradient(90deg,var(--red),rgba(255,45,58,.15))}
+.flow span:last-child::after{display:none}
+
+.two{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin-top:46px}
+.panel{padding:28px;border-radius:var(--r);border:1px solid var(--line);background:var(--glass)}
+.panel h3{margin:0 0 14px;font-size:18px}
+.panel ul{margin:0;padding:0;list-style:none}
+.panel li{padding:9px 0 9px 28px;position:relative;color:#d6d8de;font-size:15px;border-top:1px solid var(--line)}
+.panel li:first-child{border-top:0}
+.panel li::before{position:absolute;left:0;top:9px;font-weight:800}
+.do li::before{content:"\2713";color:#8ff0b5}
+.dont h3{color:#ff8790}.dont li::before{content:"\2715";color:var(--red)}
+.lim h3{color:#ffd28a}.lim li::before{content:"!";color:#ffd28a;left:6px}
+
+.final{text-align:center;overflow:hidden;padding-block:150px}
+.final .orb{position:absolute;left:50%;top:50%;width:720px;height:720px;margin:-360px 0 0 -360px;border-radius:50%;z-index:-1;
+  background:radial-gradient(circle at 35% 30%,rgba(255,120,120,.5),rgba(255,45,58,.22) 35%,rgba(255,45,58,0) 65%);filter:blur(30px);animation:breathe 8s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(.9);opacity:.7}50%{transform:scale(1.08);opacity:1}}
+.final .ringfx{position:absolute;left:50%;top:50%;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;border:1px solid rgba(255,255,255,.1);z-index:-1;transform:rotateX(72deg);animation:spin 18s linear infinite}
+.final .ringfx.b{width:780px;height:780px;margin:-390px 0 0 -390px;animation-duration:28s;animation-direction:reverse;border-color:rgba(255,45,58,.22)}
+@keyframes spin{to{transform:rotateX(72deg) rotateZ(360deg)}}
+.final h2{font-size:clamp(38px,5.6vw,80px)}
+.final .lead{margin:0 auto 34px}
+.final .wl{margin:0 auto;animation:none;opacity:1}
+.final .perks{justify-content:center}
+footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:30px clamp(18px,5vw,72px) 44px;color:var(--dim);font-size:13.5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr;padding-top:96px}
+  .scene{height:440px;order:-1}
+  .steps,.two{grid-template-columns:1fr}
+  .scroll{display:none}
+}
+@media (max-width:560px){
+  .wl form{flex-direction:column;border-radius:20px}
+  .wl .btn{justify-content:center}
+  .scene{height:340px}
+  .plane{zoom:.62;left:40%;top:62%}
+  .quote{width:158px;right:-4px;top:-6px;padding:10px 11px;transform:translateZ(60px) rotateY(-14deg) scale(.92)}
+  .quote .no{font-size:11px;margin-bottom:6px}
+  .ql{font-size:10px;padding:4px 0}
+  .ql:nth-of-type(3),.ql:nth-of-type(4){display:none}
+  .qt strong{font-size:15px}.qt b{font-size:9px}
+  .chip{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition:none!important}
+  .reveal{opacity:1;transform:none;filter:none}
+}
+</style>
+</head>
+<body>
+<canvas id="dust" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+
+<nav>
+  <a class="logo" href="#top" aria-label="SPECTRA home"><i>S</i><b>SPECTRA</b></a>
+  <div class="navr"><a class="navfb" data-fb href="#tell" target="_blank" rel="noopener">Give feedback</a><a class="navin" href="https://spectra.qitt.sa/" target="_blank" rel="noopener">Sign in</a><a class="navcta" href="#join">Join the beta</a></div>
+</nav>
+<div class="fbbar"><span>Already testing SPECTRA?</span> <a data-fb href="#tell" target="_blank" rel="noopener">Tell us how the extraction went &rarr;</a></div>
+
+<header class="hero" id="top">
+  <div class="beams" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div>
+    <span class="pill"><span class="dot"></span>Closed beta &middot; free for 60 days</span>
+    <h1>
+      <span class="w"><span style="animation-delay:.05s">From</span></span>
+      <span class="w"><span style="animation-delay:.12s">drawing</span></span><br>
+      <span class="w"><span style="animation-delay:.2s">to</span></span>
+      <span class="w"><span class="grad" style="animation-delay:.28s">quotation</span></span><br>
+      <span class="w"><span style="animation-delay:.36s">in minutes.</span></span>
+    </h1>
+    <p class="sub">Upload a door schedule PDF. SPECTRA reads every door, matches each item to your catalogue and builds a priced quotation you can check line by line.</p>
+    <div class="wl">
+      <form data-wl novalidate>
+        <label class="sr" for="em1">Work email</label>
+        <input id="em1" type="email" name="email" placeholder="Your work email" autocomplete="email" required>
+        <button class="btn" type="submit">Join the waitlist
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </form>
+      <p class="msg" role="status" aria-live="polite"></p>
+      <p class="signin">Already joined and got your access? <a href="https://spectra.qitt.sa/" target="_blank" rel="noopener">Sign in here &rarr;</a></p>
+      <ul class="perks"><li>Closed beta group</li><li>Free for 60 days</li><li>Shape the product</li></ul>
+    </div>
+  </div>
+
+  <div class="scene" aria-hidden="true">
+    <div class="rig" id="rig">
+      <div class="plane">
+        <i class="wall" style="left:20px;top:20px;width:400px;height:4px"></i>
+        <i class="wall" style="left:20px;top:306px;width:400px;height:4px"></i>
+        <i class="wall" style="left:20px;top:20px;width:4px;height:290px"></i>
+        <i class="wall" style="left:416px;top:20px;width:4px;height:290px"></i>
+        <i class="wall" style="left:150px;top:20px;width:4px;height:120px"></i>
+        <i class="wall" style="left:150px;top:190px;width:4px;height:120px"></i>
+        <i class="wall" style="left:290px;top:20px;width:4px;height:110px"></i>
+        <i class="wall" style="left:290px;top:180px;width:130px;height:4px"></i>
+        <i class="swing" style="left:154px;top:142px"></i>
+        <i class="swing" style="left:296px;top:134px"></i>
+        <i class="swing" style="left:60px;top:262px;transform:rotate(-90deg)"></i>
+        <i class="swing" style="left:350px;top:262px;transform:rotate(-90deg)"></i>
+        <div class="box" style="--w:14px;--d:46px;--h:44px;--t:.9s;left:146px;top:142px"><i class="fr"></i><i class="sd"></i><i class="top"></i></div>
+        <div class="box" style="--w:14px;--d:46px;--h:44px;--t:1.5s;left:286px;top:132px"><i class="fr"></i><i class="sd"></i><i class="top"></i></div>
+        <div class="box" style="--w:46px;--d:14px;--h:44px;--t:2.1s;left:58px;top:300px"><i class="fr"></i><i class="sd"></i><i class="top"></i></div>
+        <div class="box" style="--w:46px;--d:14px;--h:44px;--t:2.7s;left:348px;top:300px"><i class="fr"></i><i class="sd"></i><i class="top"></i></div>
+        <span class="tag3d" style="--t:1s;left:120px;top:112px">D-301</span>
+        <span class="tag3d" style="--t:1.6s;left:262px;top:96px">D-302</span>
+        <span class="tag3d" style="--t:2.2s;left:40px;top:262px">D-303</span>
+        <span class="tag3d" style="--t:2.8s;left:330px;top:262px">D-304</span>
+        <div class="scan"></div>
+      </div>
+      <div class="quote">
+        <h4>QUOTATION &middot; SAMPLE</h4>
+        <div class="no">SPE-2026-000128</div>
+        <div class="ql"><span>Butt hinge 100mm &times;3</span><span>135.00</span></div>
+        <div class="ql"><span>Overhead closer</span><span>340.00</span></div>
+        <div class="ql"><span>Lever handle on rose</span><span>180.00</span></div>
+        <div class="ql"><span>Mortice sashlock</span><span>180.00</span></div>
+        <div class="qt"><b>TOTAL AED</b><strong id="total">0.00</strong></div>
+      </div>
+      <div class="chip"><span class="ring" id="ring"><b id="pct">0%</b></span><div>Reading drawing<small>doors &middot; sizes &middot; hardware</small></div></div>
+    </div>
+  </div>
+  <div class="scroll">SCROLL</div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div>
+  <span>Upload PDF</span><em>&#10022;</em><span>Read every door</span><em>&#10022;</em><span>Match the catalogue</span><em>&#10022;</em><span>Price each line</span><em>&#10022;</em><span>Preview the quotation</span><em>&#10022;</em>
+  <span>Upload PDF</span><em>&#10022;</em><span>Read every door</span><em>&#10022;</em><span>Match the catalogue</span><em>&#10022;</em><span>Price each line</span><em>&#10022;</em><span>Preview the quotation</span><em>&#10022;</em>
+</div></div>
+
+<section id="beta">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">An honest early beta</div>
+      <h2>Built with you,<br>not just for you.</h2>
+      <p class="lead">You are getting in early. SPECTRA already turns door schedules into priced quotations, and we are still polishing a lot of it.</p>
+    </div>
+    <div class="note reveal">
+      <div class="ic">&#9881;</div>
+      <div>
+        <p><b>Still in progress:</b> the design, the user experience and the fine-tuning of the AI model for accuracy are all still being worked on, so you may meet some rough edges. Your early feedback shapes the next version, and we truly appreciate it.</p>
+        <p><b>Catalog:</b> the product catalog uses dummy products and prices, so with your own drawings product matching may fail. That's fine. The main test is how well SPECTRA reads the specs from your drawing.</p>
+        <div class="bars">
+          <div class="bar" style="--v:70%"><small><span>Design</span><span>in progress</span></small><i></i></div>
+          <div class="bar" style="--v:62%"><small><span>User experience</span><span>in progress</span></small><i></i></div>
+          <div class="bar" style="--v:55%"><small><span>AI accuracy</span><span>fine-tuning</span></small><i></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="demo" style="padding-top:40px">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">Watch first &middot; 2.5 minutes</div>
+      <h2>See it end to end.</h2>
+      <p class="lead">A short guided tour, from uploading a PDF to a checked quotation. Watch it right here.</p>
+    </div>
+    <div class="cinema reveal">
+      <div class="scr">
+        <div class="lb t"></div><div class="lb b"></div>
+        <video id="vid" preload="metadata" poster="poster.jpg" playsinline controls>
+          <source src="spectra_beta_demo.mp4" type="video/mp4">
+          Your browser cannot play this video. Please use the small icon below it.
+        </video>
+        <button class="play" id="play" aria-label="Play the demo video"><span><svg width="34" height="34" viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l13-7.5z"/></svg></span></button>
+      </div>
+    </div>
+    <div class="vmeta"><span>Every step, captioned, with what to check along the way.</span>
+      <a class="vsave" href="spectra_beta_demo.mp4" download aria-label="Save a copy of the video" title="Save a copy">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></a></div>
+  </div>
+</section>
+
+<section id="start">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">How the beta works</div>
+      <h2>Six steps. About fifteen minutes.</h2>
+    </div>
+    <div class="steps">
+      <div class="card hot reveal" data-tilt><div class="n">01</div><h3>Join the waitlist</h3><p>Leave your work email. We add you to the closed beta group and set up your free 60-day access.</p><a class="btn" href="#join">Join now</a></div>
+      <div class="card reveal" data-tilt><div class="n">02</div><h3>Get your access</h3><p>We confirm by email when your account is ready. Sign in with the same email address.</p></div>
+      <div class="card reveal" data-tilt><div class="n">03</div><h3>Watch the demo</h3><p>Two and a half minutes that save you time later.</p><a class="btn ghost" href="#demo">Play the video</a></div>
+      <div class="card reveal" data-tilt><div class="n">04</div><h3>Open SPECTRA</h3><p>Sign in to the platform with your beta email.</p><a class="btn" href="https://spectra.qitt.sa/" target="_blank" rel="noopener">Open SPECTRA</a></div>
+      <div class="card reveal" data-tilt><div class="n">05</div><h3>Try one drawing</h3><p>Upload a door schedule as a PDF, follow the 7 steps, check the lines and download the preview PDF.</p></div>
+      <div class="card reveal" data-tilt id="tell"><div class="n">06</div><h3>Tell us what you think</h3><p>Ten short questions: what you tried, how well SPECTRA read your drawing, and how easy it was. About 5 minutes.</p><a class="btn ghost" id="feedback-link" data-fb href="#tell" target="_blank" rel="noopener">Give feedback</a></div>
+    </div>
+    <div class="flow reveal" aria-label="The 7 steps in SPECTRA">
+      <span>Upload</span><span>Extract</span><span>Confirm</span><span>Match</span><span>Customer</span><span>Quote</span><span>Deliver</span>
+    </div>
+  </div>
+</section>
+
+<section id="tips" style="padding-top:40px">
+  <div class="wrap">
+    <div class="reveal"><div class="eyebrow">Good to know</div><h2>Testing, the right way.</h2></div>
+    <div class="two">
+      <div class="panel do reveal"><h3>Please do</h3><ul>
+        <li>Use PDF files only for now.</li>
+        <li>Try your own real drawings. They give us the best feedback.</li>
+        <li>Check each line: product, quantity, price.</li>
+        <li>Take a screenshot when something looks wrong.</li></ul></div>
+      <div class="panel dont reveal"><h3>Please note</h3><ul>
+        <li>Email is not connected yet, so "Email" and "Mark as sent" do not send anything to anyone. Download the quotation PDF and send it yourself.</li>
+        <li>Real drawings are welcome. That's what beta testing is for. Just remove any confidential details first.</li></ul></div>
+      <div class="panel lim reveal"><h3>Known limits</h3><ul>
+        <li>Floor plans can show 0 doors. Use the door schedule.</li>
+        <li>Fire items are found but not priced yet.</li>
+        <li>Very crowded plans may miss items, so check the count.</li></ul></div>
+    </div>
+    <div class="catnote reveal"><h3>About the product catalog</h3>
+      <p>SPECTRA has a <b>sample catalog with dummy products and prices</b>. With your own drawings, product matching will often fail, and that's okay. You can upload your own catalog with dummy prices, or add products as you go when SPECTRA offers it.</p>
+      <p class="key">The main thing we're testing is <b>how well SPECTRA reads the specs from your drawing</b>: doors, sizes, hardware and quantities.</p></div>
+  </div>
+</section>
+
+<section class="final" id="join">
+  <div class="orb" aria-hidden="true"></div><div class="ringfx" aria-hidden="true"></div><div class="ringfx b" aria-hidden="true"></div>
+  <div class="wrap reveal">
+    <div class="eyebrow">Limited places</div>
+    <h2>Join the closed beta.</h2>
+    <p class="lead">Leave your email and we'll add you to the SPECTRA closed beta group. Use the full platform free for 60 days and help us shape what comes next.</p>
+    <div class="wl">
+      <form data-wl novalidate>
+        <label class="sr" for="em2">Work email</label>
+        <input id="em2" type="email" name="email" placeholder="Your work email" autocomplete="email" required>
+        <button class="btn" type="submit">Join the waitlist
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </form>
+      <p class="msg" role="status" aria-live="polite"></p>
+      <p class="fine">We only use your email to set up your beta access and to ask for your feedback. No spam, and you can leave at any time.</p>
+      <p class="signin">Already joined and got your access? <a href="https://spectra.qitt.sa/" target="_blank" rel="noopener">Sign in here &rarr;</a></p>
+      <ul class="perks"><li>Closed beta group</li><li>Free for 60 days</li><li>Early say on features</li></ul>
+    </div>
+  </div>
+</section>
+
+<footer><span>SPECTRA &middot; drawing to quotation in minutes &middot; closed beta</span><span>Questions? Reply to the message that brought you here.</span></footer>
+
+<script>
+/* ================= WAITLIST SETUP =================
+   Each email goes to a Google Form ("SPECTRA beta waitlist") that you own.
+   Fill these in once the forms exist:
+   - action:     the form link ending in /formResponse
+                 e.g. https://docs.google.com/forms/d/e/XXXX/formResponse
+   - emailField: the email question's id, e.g. entry.123456789
+   - feedback:   the link to the feedback form (for "Give feedback")
+   Until they are set, the form says "not connected yet" and saves nothing. */
+// notify: new sign-ups are emailed to this inbox through FormSubmit (free). The first sign-up sends an "Activate" email there: click it once.
+const WAITLIST = { action: "", emailField: "", feedback: "", notify: "shrimalveminakshi@gmail.com" };
+
+(function(){
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll('[data-fb]').forEach(a => { if (WAITLIST.feedback) a.href = WAITLIST.feedback; else a.removeAttribute('target'); });
+
+  const okEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+  document.querySelectorAll('form[data-wl]').forEach(f => {
+    const msg = f.parentElement.querySelector('.msg'), input = f.querySelector('input'), btn = f.querySelector('button');
+    f.addEventListener('submit', async e => {
+      e.preventDefault();
+      const v = input.value.trim();
+      msg.className = 'msg';
+      if (!okEmail(v)) { msg.classList.add('err'); msg.textContent = 'Please enter a valid email address.'; input.focus(); return; }
+      const toForm = WAITLIST.action && WAITLIST.emailField;
+      if (!toForm && !WAITLIST.notify) { msg.classList.add('err'); msg.textContent = 'Preview only: the waitlist is not connected yet, so nothing was saved.'; return; }
+      btn.disabled = true;
+      try {
+        if (WAITLIST.notify) {
+          const r = await fetch('https://formsubmit.co/ajax/' + WAITLIST.notify, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({ email: v, source: 'SPECTRA beta page', _subject: 'New SPECTRA beta sign-up', _template: 'table', _captcha: 'false' }) });
+          if (!r.ok) throw new Error('notify failed');
+        }
+        if (toForm) { const body = new FormData(); body.append(WAITLIST.emailField, v);
+          await fetch(WAITLIST.action, { method: 'POST', mode: 'no-cors', body }); }
+        f.style.display = 'none';
+        msg.classList.add('ok');
+        msg.textContent = "You're on the list! We'll email you when your free 60-day beta access is ready.";
+        burst();
+      } catch (err) {
+        btn.disabled = false; msg.classList.add('err'); msg.textContent = 'Something went wrong. Please try again in a moment.';
+      }
+    });
+  });
+
+  function burst(){
+    if (reduce) return;
+    const c = document.createElement('canvas'); c.style.cssText = 'position:fixed;inset:0;z-index:60;pointer-events:none';
+    c.width = innerWidth; c.height = innerHeight; document.body.appendChild(c);
+    const x = c.getContext('2d');
+    const P = [...Array(140)].map(() => ({x:innerWidth/2, y:innerHeight/2, vx:(Math.random()-.5)*16, vy:(Math.random()-.85)*16, l:1, c:Math.random()<.7?'255,45,58':'255,255,255'}));
+    (function t(){ x.clearRect(0,0,c.width,c.height); let a = 0;
+      P.forEach(p => { p.x+=p.vx; p.y+=p.vy; p.vy+=.35; p.l-=.012; if(p.l>0){ a=1; x.fillStyle=`rgba(${p.c},${p.l})`; x.fillRect(p.x,p.y,3,3); } });
+      a ? requestAnimationFrame(t) : c.remove(); })();
+  }
+
+  const hero = document.querySelector('.hero'), rig = document.getElementById('rig');
+  if (!reduce) hero.addEventListener('pointermove', e => {
+    const r = hero.getBoundingClientRect(), px = (e.clientX-r.left)/r.width, py = (e.clientY-r.top)/r.height;
+    hero.style.setProperty('--mx', px*100+'%'); hero.style.setProperty('--my', py*100+'%');
+    rig.style.transform = `rotateY(${(px-.5)*14}deg) rotateX(${(.5-py)*10}deg)`;
+  });
+
+  const tot = document.getElementById('total'), ring = document.getElementById('ring'), pct = document.getElementById('pct');
+  const target = 835 * 1.05, t0 = performance.now();
+  (function loop(now){
+    const ph = ((now - t0) % 6000) / 6000;
+    const k = Math.min(1, Math.max(0, (ph - .15) / .55)), e = 1 - Math.pow(1 - k, 3);
+    tot.textContent = (target * e).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:2});
+    const p = Math.round(Math.min(1, ph / .7) * 100); ring.style.setProperty('--p', p + '%'); pct.textContent = p + '%';
+    if (!reduce) requestAnimationFrame(loop);
+  })(t0);
+
+  const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), {threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el => {
+    const sibs = el.parentElement.matches('.steps,.two') ? [...el.parentElement.children].indexOf(el) % 3 : 0;
+    el.style.transitionDelay = (sibs * .12) + 's'; io.observe(el);
+  });
+
+  if (!reduce) document.querySelectorAll('[data-tilt]').forEach(c => {
+    c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(), x = (e.clientX-r.left)/r.width, y = (e.clientY-r.top)/r.height;
+      c.style.transitionDelay = '0s';
+      c.style.transform = `perspective(900px) rotateY(${(x-.5)*12}deg) rotateX(${(.5-y)*12}deg) translateZ(10px)`;
+      c.style.setProperty('--x', x*100+'%'); c.style.setProperty('--y', y*100+'%'); });
+    c.addEventListener('pointerleave', () => { c.style.transform = ''; });
+  });
+
+  const v = document.getElementById('vid'), pl = document.getElementById('play');
+  pl.addEventListener('click', () => { pl.classList.add('gone'); v.play().catch(() => {}); });
+  v.addEventListener('play', () => pl.classList.add('gone'));
+  const vfail = () => { pl.classList.add('gone');
+    const n = document.createElement('div'); n.className = 'vfail';
+    n.innerHTML = 'The video could not load here. <a class="btn" href="spectra_beta_demo.mp4" target="_blank" rel="noopener">Open the video</a>';
+    v.parentElement.appendChild(n); };
+  v.querySelector('source').addEventListener('error', vfail);
+  v.addEventListener('error', vfail);
+
+  const cv = document.getElementById('dust'), cx = cv.getContext('2d'); let W, H, D = [];
+  function size(){ const dpr = devicePixelRatio || 1; W = cv.width = innerWidth*dpr; H = cv.height = innerHeight*dpr;
+    cv.style.width = innerWidth+'px'; cv.style.height = innerHeight+'px';
+    D = [...Array(Math.min(90, Math.round(innerWidth/16)))].map(() => ({x:Math.random()*W, y:Math.random()*H, r:(Math.random()*1.6+.3)*dpr, s:(Math.random()*.35+.08)*dpr, a:Math.random()*.5+.15, red:Math.random()<.25})); }
+  size(); addEventListener('resize', size);
+  (function dust(){ cx.clearRect(0,0,W,H);
+    D.forEach(p => { p.y -= p.s; p.x += Math.sin(p.y/90)*.2; if (p.y < -5) { p.y = H+5; p.x = Math.random()*W; }
+      cx.beginPath(); cx.arc(p.x,p.y,p.r,0,6.283); cx.fillStyle = p.red ? `rgba(255,70,80,${p.a})` : `rgba(220,230,255,${p.a*.6})`; cx.fill(); });
+    if (!reduce) requestAnimationFrame(dust); })();
+})();
+</script>
+</body>
+</html>
