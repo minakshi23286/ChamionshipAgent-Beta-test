@@ -392,7 +392,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:30px
       <div class="card reveal" data-tilt><div class="n">03</div><h3>Watch the demo</h3><p>Two and a half minutes that save you time later.</p><a class="btn ghost" href="#demo">Play the video</a></div>
       <div class="card reveal" data-tilt><div class="n">04</div><h3>Open SPECTRA</h3><p>Sign in to the platform with your beta email.</p><a class="btn" href="https://spectra.qitt.sa/" target="_blank" rel="noopener">Open SPECTRA</a></div>
       <div class="card reveal" data-tilt><div class="n">05</div><h3>Try one drawing</h3><p>Upload a door schedule as a PDF, follow the 7 steps, check the lines and download the preview PDF.</p></div>
-      <div class="card reveal" data-tilt id="tell"><div class="n">06</div><h3>Tell us what you think</h3><p>Ten short questions: what you tried, how well SPECTRA read your drawing, and how easy it was. About 5 minutes.</p><a class="btn ghost" id="feedback-link" data-fb href="#tell" target="_blank" rel="noopener">Give feedback</a></div>
+      <div class="card reveal" data-tilt id="tell"><div class="n">06</div><h3>Tell us what you think</h3><p>Eleven short questions: what you tried, how well SPECTRA read your drawing, and how easy it was. About 5 minutes.</p><a class="btn ghost" id="feedback-link" data-fb href="#tell" target="_blank" rel="noopener">Give feedback</a></div>
     </div>
     <div class="flow reveal" aria-label="The 7 steps in SPECTRA">
       <span>Upload</span><span>Extract</span><span>Confirm</span><span>Match</span><span>Customer</span><span>Quote</span><span>Deliver</span>
@@ -456,7 +456,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:30px
    - feedback:   the link to the feedback form (for "Give feedback")
    Until they are set, the form says "not connected yet" and saves nothing. */
 // notify: new sign-ups are emailed to this inbox through FormSubmit (free). The first sign-up sends an "Activate" email there: click it once.
-const WAITLIST = { action: "", emailField: "", feedback: "", notify: "shrimalveminakshi@gmail.com" };
+const WAITLIST = { action: "", emailField: "", feedback: "https://docs.google.com/forms/d/e/1FAIpQLSfZuEiCDP0cKFvOt0vyIOLka7HFpvOakx8oLHs3dWdMBT9cAQ/viewform", notify: "shrimalveminakshi@gmail.com" };
 
 (function(){
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
