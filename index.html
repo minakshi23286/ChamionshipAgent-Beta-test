@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SPECTRA closed beta: drawing to quotation in minutes</title>
-<meta name="description" content="Join the SPECTRA closed beta. Turn a door schedule PDF into a priced quotation in 7 steps. Free for 60 days.">
+<meta name="description" content="Join the SPECTRA closed beta. Turn door and MEP drawings into a priced quotation in 7 steps. Free for 60 days.">
 <style>
 :root{
   --bg:#05060a; --ink:#f4f4f6; --muted:#9aa0ad; --dim:#5d6270;
@@ -37,7 +37,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:cent
 .navfb:hover{background:rgba(229,57,53,.32)}
 .fbbar{position:fixed;top:78px;left:50%;transform:translateX(-50%);z-index:49;font-size:13.5px;color:var(--muted);background:rgba(12,13,18,.78);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.08);border-radius:999px;padding:8px 16px;white-space:nowrap}
 .fbbar a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1px solid var(--red)}
-@media (max-width:560px){.navin{display:none}.fbbar{top:72px;font-size:12.5px}.fbbar span{display:none}}
+@media (max-width:560px){.navin{display:none}.fbbar{display:none}.navr{gap:6px}.navfb,.navcta{font-size:13px;padding:8px 12px;white-space:nowrap}.lg{display:none}.logo{gap:8px}.logo i{width:32px;height:32px;font-size:17px}.logo b{font-size:13px;letter-spacing:.18em}}
+@media (max-width:360px){.logo b{display:none}}
 .navin{font-size:14px;font-weight:600;text-decoration:none;padding:10px 14px;color:var(--muted);transition:.3s}
 .navin:hover{color:#fff}
 .signin{margin:14px 6px 0;font-size:14.5px;color:var(--muted)}
@@ -261,7 +262,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:30px
 
 <nav>
   <a class="logo" href="#top" aria-label="SPECTRA home"><i>S</i><b>SPECTRA</b></a>
-  <div class="navr"><a class="navfb" data-fb href="#tell" target="_blank" rel="noopener">Give feedback</a><a class="navin" href="https://spectra.qitt.sa/" target="_blank" rel="noopener">Sign in</a><a class="navcta" href="#join">Join the beta</a></div>
+  <div class="navr"><a class="navfb" data-fb href="#tell" target="_blank" rel="noopener"><span class="lg">Give </span>Feedback</a><a class="navin" href="https://spectra.qitt.sa/" target="_blank" rel="noopener">Sign in</a><a class="navcta" href="#join">Join<span class="lg"> the</span> beta</a></div>
 </nav>
 <div class="fbbar"><span>Already testing SPECTRA?</span> <a data-fb href="#tell" target="_blank" rel="noopener">Tell us how the extraction went &rarr;</a></div>
 
@@ -276,7 +277,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:30px
       <span class="w"><span class="grad" style="animation-delay:.28s">quotation</span></span><br>
       <span class="w"><span style="animation-delay:.36s">in minutes.</span></span>
     </h1>
-    <p class="sub">Upload a door schedule PDF. SPECTRA reads every door, matches each item to your catalogue and builds a priced quotation you can check line by line.</p>
+    <p class="sub">Add your door or MEP drawings: PDF, DWG, DXF, PNG or JPG. SPECTRA reads every item, matches it to your catalogue and builds a priced quotation you can check line by line.</p>
     <div class="wl">
       <form data-wl novalidate>
         <label class="sr" for="em1">Work email</label>
@@ -324,15 +325,15 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:30px
         <div class="ql"><span>Mortice sashlock</span><span>180.00</span></div>
         <div class="qt"><b>TOTAL AED</b><strong id="total">0.00</strong></div>
       </div>
-      <div class="chip"><span class="ring" id="ring"><b id="pct">0%</b></span><div>Reading drawing<small>doors &middot; sizes &middot; hardware</small></div></div>
+      <div class="chip"><span class="ring" id="ring"><b id="pct">0%</b></span><div>Reading drawing<small>doors &middot; MEP &middot; quantities</small></div></div>
     </div>
   </div>
   <div class="scroll">SCROLL</div>
 </header>
 
 <div class="marquee" aria-hidden="true"><div>
-  <span>Upload PDF</span><em>&#10022;</em><span>Read every door</span><em>&#10022;</em><span>Match the catalogue</span><em>&#10022;</em><span>Price each line</span><em>&#10022;</em><span>Preview the quotation</span><em>&#10022;</em>
-  <span>Upload PDF</span><em>&#10022;</em><span>Read every door</span><em>&#10022;</em><span>Match the catalogue</span><em>&#10022;</em><span>Price each line</span><em>&#10022;</em><span>Preview the quotation</span><em>&#10022;</em>
+  <span>Add drawings</span><em>&#10022;</em><span>Read doors and MEP</span><em>&#10022;</em><span>Match the catalogue</span><em>&#10022;</em><span>Price each line</span><em>&#10022;</em><span>Preview the quotation</span><em>&#10022;</em>
+  <span>Add drawings</span><em>&#10022;</em><span>Read doors and MEP</span><em>&#10022;</em><span>Match the catalogue</span><em>&#10022;</em><span>Price each line</span><em>&#10022;</em><span>Preview the quotation</span><em>&#10022;</em>
 </div></div>
 
 <section id="beta">
@@ -340,7 +341,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:30px
     <div class="reveal">
       <div class="eyebrow">An honest early beta</div>
       <h2>Built with you,<br>not just for you.</h2>
-      <p class="lead">You are getting in early. SPECTRA already turns door schedules into priced quotations, and we are still polishing a lot of it.</p>
+      <p class="lead">You are getting in early. SPECTRA already turns door and MEP drawings into priced quotations, and we are still polishing a lot of it.</p>
     </div>
     <div class="note reveal">
       <div class="ic">&#9881;</div>
@@ -362,7 +363,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:30px
     <div class="reveal">
       <div class="eyebrow">Watch first &middot; 2.5 minutes</div>
       <h2>See it end to end.</h2>
-      <p class="lead">A short guided tour, from uploading a PDF to a checked quotation. Watch it right here.</p>
+      <p class="lead">A short guided tour, from adding a drawing to a checked quotation. Watch it right here.</p>
     </div>
     <div class="cinema reveal">
       <div class="scr">
@@ -391,7 +392,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:30px
       <div class="card reveal" data-tilt><div class="n">02</div><h3>Get your access</h3><p>We confirm by email when your account is ready. Sign in with the same email address.</p></div>
       <div class="card reveal" data-tilt><div class="n">03</div><h3>Watch the demo</h3><p>Two and a half minutes that save you time later.</p><a class="btn ghost" href="#demo">Play the video</a></div>
       <div class="card reveal" data-tilt><div class="n">04</div><h3>Open SPECTRA</h3><p>Sign in to the platform with your beta email.</p><a class="btn" href="https://spectra.qitt.sa/" target="_blank" rel="noopener">Open SPECTRA</a></div>
-      <div class="card reveal" data-tilt><div class="n">05</div><h3>Try one drawing</h3><p>Upload a door schedule as a PDF, follow the 7 steps, check the lines and download the preview PDF.</p></div>
+      <div class="card reveal" data-tilt><div class="n">05</div><h3>Try one drawing</h3><p>Add a door or MEP drawing in any accepted format, follow the 7 steps, check the lines and download the preview PDF.</p></div>
       <div class="card reveal" data-tilt id="tell"><div class="n">06</div><h3>Tell us what you think</h3><p>Eleven short questions: what you tried, how well SPECTRA read your drawing, and how easy it was. About 5 minutes.</p><a class="btn ghost" id="feedback-link" data-fb href="#tell" target="_blank" rel="noopener">Give feedback</a></div>
     </div>
     <div class="flow reveal" aria-label="The 7 steps in SPECTRA">
@@ -405,7 +406,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:30px
     <div class="reveal"><div class="eyebrow">Good to know</div><h2>Testing, the right way.</h2></div>
     <div class="two">
       <div class="panel do reveal"><h3>Please do</h3><ul>
-        <li>Use PDF files only for now.</li>
+        <li>Use any drawing SPECTRA accepts: PDF, DWG, DXF, PNG or JPG, up to 400 pages.</li>
         <li>Try your own real drawings. They give us the best feedback.</li>
         <li>Check each line: product, quantity, price.</li>
         <li>Take a screenshot when something looks wrong.</li></ul></div>
@@ -413,13 +414,13 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:30px
         <li>Email is not connected yet, so "Email" and "Mark as sent" do not send anything to anyone. Download the quotation PDF and send it yourself.</li>
         <li>Real drawings are welcome. That's what beta testing is for. Just remove any confidential details first.</li></ul></div>
       <div class="panel lim reveal"><h3>Known limits</h3><ul>
-        <li>Floor plans can show 0 doors. Use the door schedule.</li>
+        <li>Door schedules read best for doors. Floor plans can show 0 doors.</li>
         <li>Fire items are found but not priced yet.</li>
         <li>Very crowded plans may miss items, so check the count.</li></ul></div>
     </div>
     <div class="catnote reveal"><h3>About the product catalog</h3>
       <p>SPECTRA has a <b>sample catalog with dummy products and prices</b>. With your own drawings, product matching will often fail, and that's okay. You can upload your own catalog with dummy prices, or add products as you go when SPECTRA offers it.</p>
-      <p class="key">The main thing we're testing is <b>how well SPECTRA reads the specs from your drawing</b>: doors, sizes, hardware and quantities.</p></div>
+      <p class="key">The main thing we're testing is <b>how well SPECTRA reads the specs from your drawing</b>: doors, MEP items, sizes, hardware and quantities.</p></div>
   </div>
 </section>
 
