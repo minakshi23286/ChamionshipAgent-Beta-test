@@ -262,9 +262,9 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:30px
 
 <nav>
   <a class="logo" href="#top" aria-label="SPECTRA home"><i>S</i><b>SPECTRA</b></a>
-  <div class="navr"><a class="navfb" data-fb href="#tell" target="_blank" rel="noopener"><span class="lg">Give </span>Feedback</a><a class="navin" href="https://spectra.qitt.sa/" target="_blank" rel="noopener">Sign in</a><a class="navcta" href="#join">Join<span class="lg"> the</span> beta</a></div>
+  <div class="navr"><a class="navfb" data-fb href="https://docs.google.com/forms/d/e/1FAIpQLSfZuEiCDP0cKFvOt0vyIOLka7HFpvOakx8oLHs3dWdMBT9cAQ/viewform"><span class="lg">Give </span>Feedback</a><a class="navin" href="https://spectra.qitt.sa/" target="_blank" rel="noopener">Sign in</a><a class="navcta" href="#join">Join<span class="lg"> the</span> beta</a></div>
 </nav>
-<div class="fbbar"><span>Already testing SPECTRA?</span> <a data-fb href="#tell" target="_blank" rel="noopener">Tell us how the extraction went &rarr;</a></div>
+<div class="fbbar"><span>Already testing SPECTRA?</span> <a data-fb href="https://docs.google.com/forms/d/e/1FAIpQLSfZuEiCDP0cKFvOt0vyIOLka7HFpvOakx8oLHs3dWdMBT9cAQ/viewform">Tell us how the extraction went &rarr;</a></div>
 
 <header class="hero" id="top">
   <div class="beams" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -393,7 +393,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:30px
       <div class="card reveal" data-tilt><div class="n">03</div><h3>Watch the demo</h3><p>Two and a half minutes that save you time later.</p><a class="btn ghost" href="#demo">Play the video</a></div>
       <div class="card reveal" data-tilt><div class="n">04</div><h3>Open SPECTRA</h3><p>Sign in to the platform with your beta email.</p><a class="btn" href="https://spectra.qitt.sa/" target="_blank" rel="noopener">Open SPECTRA</a></div>
       <div class="card reveal" data-tilt><div class="n">05</div><h3>Try one drawing</h3><p>Add a door or MEP drawing in any accepted format, follow the 7 steps, check the lines and download the preview PDF.</p></div>
-      <div class="card reveal" data-tilt id="tell"><div class="n">06</div><h3>Tell us what you think</h3><p>Eleven short questions: what you tried, how well SPECTRA read your drawing, and how easy it was. About 5 minutes.</p><a class="btn ghost" id="feedback-link" data-fb href="#tell" target="_blank" rel="noopener">Give feedback</a></div>
+      <div class="card reveal" data-tilt id="tell"><div class="n">06</div><h3>Tell us what you think</h3><p>Eleven short questions: what you tried, how well SPECTRA read your drawing, and how easy it was. About 5 minutes.</p><a class="btn ghost" id="feedback-link" data-fb href="https://docs.google.com/forms/d/e/1FAIpQLSfZuEiCDP0cKFvOt0vyIOLka7HFpvOakx8oLHs3dWdMBT9cAQ/viewform">Give feedback</a></div>
     </div>
     <div class="flow reveal" aria-label="The 7 steps in SPECTRA">
       <span>Upload</span><span>Extract</span><span>Confirm</span><span>Match</span><span>Customer</span><span>Quote</span><span>Deliver</span>
@@ -462,7 +462,7 @@ const WAITLIST = { action: "", emailField: "", feedback: "https://docs.google.co
 (function(){
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  document.querySelectorAll('[data-fb]').forEach(a => { if (WAITLIST.feedback) a.href = WAITLIST.feedback; else a.removeAttribute('target'); });
+  if (WAITLIST.feedback) document.querySelectorAll('[data-fb]').forEach(a => { a.href = WAITLIST.feedback; });
 
   const okEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
   document.querySelectorAll('form[data-wl]').forEach(f => {
