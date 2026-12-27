@@ -76,6 +76,15 @@ h1 .grad{background:linear-gradient(100deg,#fff 0%,#ffb3b8 35%,var(--red) 60%,#f
 .wl form:focus-within{border-color:rgba(255,45,58,.6);box-shadow:0 0 0 4px rgba(255,45,58,.12),0 20px 60px rgba(0,0,0,.45)}
 .wl input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--ink);font-size:16px;padding:12px 18px}
 .wl input::placeholder{color:var(--dim)}
+.wl form.multi{display:grid;grid-template-columns:1fr 1fr;gap:8px;border-radius:22px;padding:10px}
+.wl form.multi input,.wl form.multi select{width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:14px;color:var(--ink);font:inherit;font-size:16px;padding:13px 16px;outline:0}
+.wl form.multi select{appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:38px;background-image:linear-gradient(45deg,transparent 50%,#bbb 50%),linear-gradient(135deg,#bbb 50%,transparent 50%);background-position:calc(100% - 20px) 55%,calc(100% - 14px) 55%;background-size:6px 6px;background-repeat:no-repeat}
+.wl form.multi select:invalid{color:var(--dim)}
+.wl form.multi select option{color:#111;background:#fff}
+.wl form.multi input:focus,.wl form.multi select:focus{border-color:rgba(255,45,58,.6)}
+.wl form.multi .bad{border-color:#ff9aa1}
+.wl form.multi .full,.wl form.multi .btn{grid-column:1/-1}
+.wl form.multi .btn{justify-content:center}
 .btn{position:relative;overflow:hidden;border:0;cursor:pointer;font:inherit;font-weight:700;font-size:15px;color:#fff;border-radius:999px;padding:14px 24px;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;gap:10px;
   background:linear-gradient(135deg,var(--red),var(--red2));box-shadow:0 10px 30px rgba(255,45,58,.35),inset 0 1px 0 rgba(255,255,255,.3);transition:transform .25s var(--ease),box-shadow .25s}
 .btn:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(255,45,58,.5),inset 0 1px 0 rgba(255,255,255,.3)}
@@ -239,6 +248,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:30px
 }
 @media (max-width:560px){
   .wl form{flex-direction:column;border-radius:20px}
+  .wl form.multi{grid-template-columns:1fr}
   .wl .btn{justify-content:center}
   .scene{height:340px}
   .plane{zoom:.62;left:40%;top:62%}
@@ -279,9 +289,26 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:30px
     </h1>
     <p class="sub">Add your door or MEP drawings: PDF, DWG or DXF. SPECTRA reads every item, matches it to your catalogue and builds a priced quotation you can check line by line.</p>
     <div class="wl">
-      <form data-wl novalidate>
-        <label class="sr" for="em1">Work email</label>
-        <input id="em1" type="email" name="email" placeholder="Your work email" autocomplete="email" required>
+      <form data-wl class="multi" novalidate>
+        <label class="sr" for="nm1">Full name</label>
+        <input id="nm1" class="full" type="text" name="name" placeholder="Full name *" autocomplete="name" required>
+        <label class="sr" for="em1">Email</label>
+        <input id="em1" class="full" type="email" name="email" placeholder="Your email *" autocomplete="email" required>
+        <label class="sr" for="org1">Organisation</label>
+        <input id="org1" type="text" name="organisation" placeholder="Organisation (optional)" autocomplete="organization">
+        <label class="sr" for="ind1">Industry</label>
+        <select id="ind1" name="industry" required>
+          <option value="" disabled selected>Industry *</option>
+          <option>Doors and ironmongery</option>
+          <option>MEP contracting</option>
+          <option>Fit-out and interiors</option>
+          <option>Main contractor / construction</option>
+          <option>Consultant / design office</option>
+          <option>Supplier / distributor</option>
+          <option>Other</option>
+        </select>
+        <label class="sr" for="loc1">Location</label>
+        <input id="loc1" class="full" type="text" name="location" placeholder="Location: city and country *" autocomplete="address-level2" required>
         <button class="btn" type="submit">Join the waitlist
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </form>
@@ -388,7 +415,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:30px
       <h2>Six steps. About fifteen minutes.</h2>
     </div>
     <div class="steps">
-      <div class="card hot reveal" data-tilt><div class="n">01</div><h3>Join the waitlist</h3><p>Leave your work email. We add you to the closed beta group and set up your free 60-day access.</p><a class="btn" href="#join">Join now</a></div>
+      <div class="card hot reveal" data-tilt><div class="n">01</div><h3>Join the waitlist</h3><p>Leave your name, email, industry and location. We add you to the closed beta group and set up your free 60-day access.</p><a class="btn" href="#join">Join now</a></div>
       <div class="card reveal" data-tilt><div class="n">02</div><h3>Get your access</h3><p>We confirm by email when your account is ready. Sign in with the same email address.</p></div>
       <div class="card reveal" data-tilt><div class="n">03</div><h3>Watch the demo</h3><p>Two and a half minutes that save you time later.</p><a class="btn ghost" href="#demo">Play the video</a></div>
       <div class="card reveal" data-tilt><div class="n">04</div><h3>Open SPECTRA</h3><p>Sign in to the platform with your beta email.</p><a class="btn" href="https://spectra.qitt.sa/" target="_blank" rel="noopener">Open SPECTRA</a></div>
@@ -429,16 +456,33 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:30px
   <div class="wrap reveal">
     <div class="eyebrow">Limited places</div>
     <h2>Join the closed beta.</h2>
-    <p class="lead">Leave your email and we'll add you to the SPECTRA closed beta group. Use the full platform free for 60 days and help us shape what comes next.</p>
+    <p class="lead">Leave your name, email, industry and location, and we'll add you to the SPECTRA closed beta group. Use the full platform free for 60 days and help us shape what comes next.</p>
     <div class="wl">
-      <form data-wl novalidate>
-        <label class="sr" for="em2">Work email</label>
-        <input id="em2" type="email" name="email" placeholder="Your work email" autocomplete="email" required>
+      <form data-wl class="multi" novalidate>
+        <label class="sr" for="nm2">Full name</label>
+        <input id="nm2" class="full" type="text" name="name" placeholder="Full name *" autocomplete="name" required>
+        <label class="sr" for="em2">Email</label>
+        <input id="em2" class="full" type="email" name="email" placeholder="Your email *" autocomplete="email" required>
+        <label class="sr" for="org2">Organisation</label>
+        <input id="org2" type="text" name="organisation" placeholder="Organisation (optional)" autocomplete="organization">
+        <label class="sr" for="ind2">Industry</label>
+        <select id="ind2" name="industry" required>
+          <option value="" disabled selected>Industry *</option>
+          <option>Doors and ironmongery</option>
+          <option>MEP contracting</option>
+          <option>Fit-out and interiors</option>
+          <option>Main contractor / construction</option>
+          <option>Consultant / design office</option>
+          <option>Supplier / distributor</option>
+          <option>Other</option>
+        </select>
+        <label class="sr" for="loc2">Location</label>
+        <input id="loc2" class="full" type="text" name="location" placeholder="Location: city and country *" autocomplete="address-level2" required>
         <button class="btn" type="submit">Join the waitlist
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </form>
       <p class="msg" role="status" aria-live="polite"></p>
-      <p class="fine">We only use your email to set up your beta access and to ask for your feedback. No spam, and you can leave at any time.</p>
+      <p class="fine">We only use these details to set up your beta access and to ask for your feedback. No spam, and you can leave at any time.</p>
       <p class="signin">Already joined and got your access? <a href="https://spectra.qitt.sa/" target="_blank" rel="noopener">Sign in here &rarr;</a></p>
       <ul class="perks"><li>Closed beta group</li><li>Free for 60 days</li><li>Early say on features</li></ul>
     </div>
@@ -466,19 +510,25 @@ const WAITLIST = { action: "", emailField: "", feedback: "https://docs.google.co
 
   const okEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
   document.querySelectorAll('form[data-wl]').forEach(f => {
-    const msg = f.parentElement.querySelector('.msg'), input = f.querySelector('input'), btn = f.querySelector('button');
+    const msg = f.parentElement.querySelector('.msg'), input = f.querySelector('input[type=email]'), btn = f.querySelector('button');
+    const nm = f.querySelector('[name=name]'), org = f.querySelector('[name=organisation]'), ind = f.querySelector('[name=industry]'), loc = f.querySelector('[name=location]');
     f.addEventListener('submit', async e => {
       e.preventDefault();
       const v = input.value.trim();
       msg.className = 'msg';
-      if (!okEmail(v)) { msg.classList.add('err'); msg.textContent = 'Please enter a valid email address.'; input.focus(); return; }
+      [nm, input, org, ind, loc].forEach(el => el.classList.remove('bad'));
+      if (!nm.value.trim()) { nm.classList.add('bad'); msg.classList.add('err'); msg.textContent = 'Please add your full name.'; nm.focus(); return; }
+      if (!okEmail(v)) { input.classList.add('bad'); msg.classList.add('err'); msg.textContent = 'Please enter a valid email address.'; input.focus(); return; }
+      const missing = [[ind,'industry'],[loc,'location']].filter(([el]) => !el.value.trim());
+      if (missing.length) { missing.forEach(([el]) => el.classList.add('bad')); msg.classList.add('err');
+        msg.textContent = 'Please add your ' + missing.map(m => m[1]).join(', ').replace(/, ([^,]*)$/, ' and $1') + '.'; missing[0][0].focus(); return; }
       const toForm = WAITLIST.action && WAITLIST.emailField;
       if (!toForm && !WAITLIST.notify) { msg.classList.add('err'); msg.textContent = 'Preview only: the waitlist is not connected yet, so nothing was saved.'; return; }
       btn.disabled = true;
       try {
         if (WAITLIST.notify) {
           const r = await fetch('https://formsubmit.co/ajax/' + WAITLIST.notify, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-            body: JSON.stringify({ email: v, source: 'SPECTRA beta page', _subject: 'New SPECTRA beta sign-up', _template: 'table', _captcha: 'false' }) });
+            body: JSON.stringify({ name: nm.value.trim(), email: v, organisation: org.value.trim() || '(not given)', industry: ind.value, location: loc.value.trim(), source: 'SPECTRA beta page', _subject: 'New SPECTRA beta sign-up: ' + nm.value.trim() + (org.value.trim() ? ' (' + org.value.trim() + ')' : ''), _template: 'table', _captcha: 'false' }) });
           if (!r.ok) throw new Error('notify failed');
         }
         if (toForm) { const body = new FormData(); body.append(WAITLIST.emailField, v);
