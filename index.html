@@ -176,29 +176,13 @@ h2{font-size:clamp(32px,4.2vw,58px);line-height:1.04;letter-spacing:-.03em;margi
 .bar i::after{content:"";display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#ffb347,var(--red));transition:width 1.8s var(--ease) .3s}
 .in .bar i::after{width:var(--v)}
 
-.cinema{position:relative;margin-top:46px;border-radius:22px;padding:1px;background:linear-gradient(140deg,rgba(255,45,58,.7),rgba(255,255,255,.08) 40%,rgba(95,212,255,.5));
-  box-shadow:0 60px 140px rgba(0,0,0,.7),0 0 120px rgba(255,45,58,.18);transform:perspective(1600px) rotateX(18deg) scale(.92);transition:transform 1.4s var(--ease),opacity 1.1s,filter 1.1s}
-.cinema.in{transform:perspective(1600px) rotateX(0) scale(1)}
-.cinema .scr{position:relative;border-radius:21px;overflow:hidden;background:#000}
-.cinema video{display:block;width:100%;aspect-ratio:16/9;background:#000}
-.cinema .lb{position:absolute;left:0;right:0;height:13%;background:#000;z-index:2;transition:transform 1.2s var(--ease) .3s;pointer-events:none}
-.cinema .lb.t{top:0}.cinema .lb.b{bottom:0}
-.cinema.in .lb.t{transform:translateY(-100%)}.cinema.in .lb.b{transform:translateY(100%)}
-.play{position:absolute;inset:0;z-index:3;display:grid;place-items:center;background:radial-gradient(circle,rgba(0,0,0,.1),rgba(0,0,0,.5));border:0;cursor:pointer;transition:.5s var(--ease)}
-.play span{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--red),var(--red2));box-shadow:0 0 0 14px rgba(255,45,58,.18),0 0 60px rgba(255,45,58,.7);transition:.4s var(--ease)}
-.play:hover span{transform:scale(1.08)}
-.play svg{margin-left:6px}
-.play.gone{opacity:0;pointer-events:none}
 .catnote{margin-top:22px;padding:26px 28px;border-radius:22px;border:1px solid rgba(229,57,53,.35);background:linear-gradient(135deg,rgba(229,57,53,.10),rgba(255,255,255,.02))}
 .catnote h3{margin:0 0 10px;font-size:19px}
 .catnote p{margin:0 0 10px;color:var(--muted);line-height:1.6}
 .catnote .key{color:#fff;margin:0}
-.vfail{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;gap:16px;align-items:center;justify-content:center;text-align:center;padding:20px;background:rgba(5,6,10,.85);color:var(--muted)}
-.vmeta{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;margin-top:22px;color:var(--muted);font-size:15px}
-.vsave{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;color:var(--dim);opacity:.45;transition:.3s}
-.vsave:hover{opacity:1;color:#fff;background:rgba(255,255,255,.06)}
 
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:50px;perspective:1200px}
+@media (min-width:981px){.steps{grid-template-columns:repeat(6,1fr)}.steps .card{grid-column:span 2}.steps .card:nth-child(n+4){grid-column:span 3}}
 .card{position:relative;padding:28px 26px 26px;border-radius:var(--r);background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.015));border:1px solid var(--line);
   transform-style:preserve-3d;transition:transform .5s var(--ease),border-color .4s,box-shadow .4s,opacity 1.1s,filter 1.1s;overflow:hidden}
 .card::before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--x,50%) var(--y,0%),rgba(255,45,58,.16),transparent 45%);opacity:0;transition:.4s}
@@ -385,42 +369,18 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:30px
   </div>
 </section>
 
-<section id="demo" style="padding-top:40px">
-  <div class="wrap">
-    <div class="reveal">
-      <div class="eyebrow">Watch first &middot; 2.5 minutes</div>
-      <h2>See it end to end.</h2>
-      <p class="lead">A short guided tour, from adding a drawing to a checked quotation. Watch it right here.</p>
-    </div>
-    <div class="cinema reveal">
-      <div class="scr">
-        <div class="lb t"></div><div class="lb b"></div>
-        <video id="vid" preload="metadata" poster="poster.jpg" playsinline controls>
-          <source src="spectra_beta_demo.mp4" type="video/mp4">
-          Your browser cannot play this video. Please use the small icon below it.
-        </video>
-        <button class="play" id="play" aria-label="Play the demo video"><span><svg width="34" height="34" viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l13-7.5z"/></svg></span></button>
-      </div>
-    </div>
-    <div class="vmeta"><span>Every step, captioned, with what to check along the way.</span>
-      <a class="vsave" href="spectra_beta_demo.mp4" download aria-label="Save a copy of the video" title="Save a copy">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></a></div>
-  </div>
-</section>
-
 <section id="start">
   <div class="wrap">
     <div class="reveal">
       <div class="eyebrow">How the beta works</div>
-      <h2>Six steps. About fifteen minutes.</h2>
+      <h2>Five steps. About fifteen minutes.</h2>
     </div>
     <div class="steps">
       <div class="card hot reveal" data-tilt><div class="n">01</div><h3>Join the waitlist</h3><p>Leave your name, email, industry and location. We add you to the closed beta group and set up your free 60-day access.</p><a class="btn" href="#join">Join now</a></div>
       <div class="card reveal" data-tilt><div class="n">02</div><h3>Get your access</h3><p>We confirm by email when your account is ready. Sign in with the same email address.</p></div>
-      <div class="card reveal" data-tilt><div class="n">03</div><h3>Watch the demo</h3><p>Two and a half minutes that save you time later.</p><a class="btn ghost" href="#demo">Play the video</a></div>
-      <div class="card reveal" data-tilt><div class="n">04</div><h3>Open SPECTRA</h3><p>Sign in to the platform with your beta email.</p><a class="btn" href="https://spectra.qitt.sa/" target="_blank" rel="noopener">Open SPECTRA</a></div>
-      <div class="card reveal" data-tilt><div class="n">05</div><h3>Try one drawing</h3><p>Add a door or MEP drawing in any accepted format, follow the 7 steps, check the lines and download the preview PDF.</p></div>
-      <div class="card reveal" data-tilt id="tell"><div class="n">06</div><h3>Tell us what you think</h3><p>Eleven short questions: what you tried, how well SPECTRA read your drawing, and how easy it was. About 5 minutes.</p><a class="btn ghost" id="feedback-link" data-fb href="https://docs.google.com/forms/d/e/1FAIpQLSfZuEiCDP0cKFvOt0vyIOLka7HFpvOakx8oLHs3dWdMBT9cAQ/viewform">Give feedback</a></div>
+      <div class="card reveal" data-tilt><div class="n">03</div><h3>Open SPECTRA</h3><p>Sign in to the platform with your beta email.</p><a class="btn" href="https://spectra.qitt.sa/" target="_blank" rel="noopener">Open SPECTRA</a></div>
+      <div class="card reveal" data-tilt><div class="n">04</div><h3>Try one drawing</h3><p>Add a door or MEP drawing in any accepted format, follow the 7 steps, check the lines and download the preview PDF.</p></div>
+      <div class="card reveal" data-tilt id="tell"><div class="n">05</div><h3>Tell us what you think</h3><p>Eleven short questions: what you tried, how well SPECTRA read your drawing, and how easy it was. About 5 minutes.</p><a class="btn ghost" id="feedback-link" data-fb href="https://docs.google.com/forms/d/e/1FAIpQLSfZuEiCDP0cKFvOt0vyIOLka7HFpvOakx8oLHs3dWdMBT9cAQ/viewform">Give feedback</a></div>
     </div>
     <div class="flow reveal" aria-label="The 7 steps in SPECTRA">
       <span>Upload</span><span>Extract</span><span>Confirm</span><span>Match</span><span>Customer</span><span>Quote</span><span>Deliver</span>
@@ -584,16 +544,6 @@ const WAITLIST = { action: "", emailField: "", feedback: "https://docs.google.co
       c.style.setProperty('--x', x*100+'%'); c.style.setProperty('--y', y*100+'%'); });
     c.addEventListener('pointerleave', () => { c.style.transform = ''; });
   });
-
-  const v = document.getElementById('vid'), pl = document.getElementById('play');
-  pl.addEventListener('click', () => { pl.classList.add('gone'); v.play().catch(() => {}); });
-  v.addEventListener('play', () => pl.classList.add('gone'));
-  const vfail = () => { pl.classList.add('gone');
-    const n = document.createElement('div'); n.className = 'vfail';
-    n.innerHTML = 'The video could not load here. <a class="btn" href="spectra_beta_demo.mp4" target="_blank" rel="noopener">Open the video</a>';
-    v.parentElement.appendChild(n); };
-  v.querySelector('source').addEventListener('error', vfail);
-  v.addEventListener('error', vfail);
 
   const cv = document.getElementById('dust'), cx = cv.getContext('2d'); let W, H, D = [];
   function size(){ const dpr = devicePixelRatio || 1; W = cv.width = innerWidth*dpr; H = cv.height = innerHeight*dpr;
